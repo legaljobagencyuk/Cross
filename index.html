@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Index — Enter Name</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; padding: 2rem; max-width: 600px; margin: auto; }
+    label,input { display:block; width:100%; margin-top:.5rem; font-size:1rem; }
+    button { margin-top:1rem; padding:.6rem 1rem; font-size:1rem; }
+    nav a { margin-right:1rem; }
+  </style>
+</head>
+<body>
+  <h1>Welcome</h1>
+
+  <form id="nameForm">
+    <label for="name">Enter your name</label>
+    <input id="name" name="name" type="text" autocomplete="off" required />
+    <button type="submit">Save name</button>
+  </form>
+
+  <p id="status" aria-live="polite"></p>
+
+  <nav>
+    <a href="home.html">Go to Home</a>
+    <a href="dashboard.html">Go to Dashboard</a>
+  </nav>
+
+  <script>
+    const form = document.getElementById('nameForm');
+    const nameInput = document.getElementById('name');
+    const status = document.getElementById('status');
+    const STORAGE_KEY = 'user_name';
+
+    // Pre-fill if name already saved
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      nameInput.value = saved;
+      status.textContent = 'Saved name: ' + saved;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = nameInput.value.trim();
+      if (!v) {
+        status.textContent = 'Please enter a name.';
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, v);
+      status.textContent = 'Saved name: ' + v;
+    });
+  </script>
+</body>
+</html>

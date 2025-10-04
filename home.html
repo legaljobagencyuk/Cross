@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Home</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; padding:2rem; max-width:800px; margin:auto; }
+    .greeting { font-size:1.8rem; margin-bottom:1rem; }
+    nav a { margin-right:1rem; }
+    button { margin-left:.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Home</h1>
+  <p id="greeting" class="greeting">Hello, visitor!</p>
+
+  <nav>
+    <a href="index.html">Index</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'user_name';
+    const greeting = document.getElementById('greeting');
+
+    function renderName() {
+      const name = localStorage.getItem(STORAGE_KEY);
+      if (name) {
+        greeting.textContent = 'Hello, ' + name + '!';
+      } else {
+        greeting.textContent = 'Hello, visitor!';
+      }
+    }
+
+    // Render on load
+    renderName();
+
+    // Update if storage changes in another tab/window
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY) renderName();
+    });
+  </script>
+</body>
+</html>

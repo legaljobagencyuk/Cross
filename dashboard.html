@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; padding:2rem; max-width:800px; margin:auto; }
+    .welcome { font-size:1.6rem; margin-bottom:1rem; }
+    nav a { margin-right:1rem; }
+    .actions { margin-top:1rem; }
+    button { padding:.5rem .8rem; }
+  </style>
+</head>
+<body>
+  <h1>Dashboard</h1>
+  <p id="welcome" class="welcome">Welcome, guest.</p>
+
+  <div class="actions">
+    <button id="clearBtn">Clear saved name</button>
+  </div>
+
+  <nav>
+    <a href="index.html">Index</a>
+    <a href="home.html">Home</a>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'user_name';
+    const welcome = document.getElementById('welcome');
+    const clearBtn = document.getElementById('clearBtn');
+
+    function render() {
+      const name = localStorage.getItem(STORAGE_KEY);
+      welcome.textContent = name ? 'Welcome, ' + name + '.' : 'Welcome, guest.';
+    }
+
+    clearBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY) render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
